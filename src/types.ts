@@ -286,27 +286,27 @@ export const DIGITAL_MOMENTS: DigitalMoment[] = [
 
 export const SERVICES: Service[] = [
   {
-    toolName: 'Websites',
-    title: 'Website Design',
-    description: 'Modern websites, landing pages, product pages, and portfolio experiences that help your business look credible and easier to trust.',
-    icon: 'Globe'
-  },
-  {
-    toolName: 'Design',
-    title: 'Brand & Social Media Design',
-    description: 'Clean, premium visuals for flyers, social media, campaigns, and brand identity — designed to make your business look intentional and professional.',
+    toolName: 'Branding',
+    title: 'Brand Identity & Creative Design',
+    description: 'Brand identities, marketing graphics, social content and campaign visuals that make your business look consistent and memorable.',
     icon: 'Palette'
   },
   {
+    toolName: 'Web',
+    title: 'Websites & Digital Experiences',
+    description: 'Fast, mobile-friendly websites and landing pages that explain what you offer, build trust and make it easy for customers to take the next step.',
+    icon: 'Globe'
+  },
+  {
     toolName: 'Automation',
-    title: 'AI Automation',
-    description: 'Smart systems for content planning, lead capture, customer follow-up, WhatsApp sales support, and smoother business workflows.',
+    title: 'AI & Business Automation',
+    description: 'Practical AI assistants and automated workflows that reduce repetitive work, support customers and keep operations moving.',
     icon: 'Cpu'
   },
   {
     toolName: 'Growth',
-    title: 'Digital Growth Systems',
-    description: 'Practical digital structure for campaigns, funnels, customer journeys, and online positioning.',
+    title: 'Digital Growth & Campaigns',
+    description: 'Campaigns, lead-capture journeys and conversion-focused digital experiences that help more of the right people discover and choose your business.',
     icon: 'Zap'
   }
-];
+]

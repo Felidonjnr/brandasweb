@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { 
   MessageCircle, 
@@ -27,7 +27,6 @@ import { ProjectCard } from './components/ProjectCard';
 import { ProjectModal } from './components/ProjectModal';
 import { SectionHeading } from './components/SectionHeading';
 import { DigitalMomentCard } from './components/DigitalMomentCard';
-import { EntryLoader } from './components/EntryLoader';
 import { CreativeLead } from './components/CreativeLead';
 import { Project, SERVICES, PROJECTS, DIGITAL_MOMENTS } from './types';
 import { LIQUID_TRANSITION, FADE_UP_VARIANTS, STAGGER_CONTAINER, BLUR_REVEAL_VARIANTS } from './lib/motion';
@@ -35,7 +34,6 @@ import { LIQUID_TRANSITION, FADE_UP_VARIANTS, STAGGER_CONTAINER, BLUR_REVEAL_VAR
 function App() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [showLoader, setShowLoader] = useState(true);
   
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -44,25 +42,13 @@ function App() {
     restDelta: 0.001
   });
 
-  useEffect(() => {
-    const hasSeenLoader = sessionStorage.getItem('brandas_loader_seen');
-    if (hasSeenLoader) {
-      setShowLoader(false);
-    }
-  }, []);
-
-  const handleLoaderComplete = () => {
-    sessionStorage.setItem('brandas_loader_seen', 'true');
-    setShowLoader(false);
-  };
-
   const filteredProjects = activeFilter === 'All' 
     ? PROJECTS 
     : PROJECTS.filter(p => p.category === activeFilter);
 
   const filters = ['All', 'Websites', 'Graphic Design', 'Social Media Ads', 'AI Systems'];
 
-  const MAIN_WHATSAPP_LINK = "https://wa.me/2348024646351?text=Hello%20BrandAs%20Media%2C%20I%20just%20viewed%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20website%2C%20design%2C%20or%20AI%20automation%20project.";
+  const MAIN_WHATSAPP_LINK = "https://wa.me/2348024646351?text=Hello%20BrandAs%20Media%2C%20I%27d%20like%20to%20discuss%20a%20project%20for%20my%20business.%20Here%27s%20what%20I%27m%20looking%20to%20achieve%3A";
 
   return (
     <div className="min-h-screen bg-brand-deep text-brand-mist selection:bg-brand-accent selection:text-white overflow-x-hidden font-sans">
@@ -71,16 +57,12 @@ function App() {
         style={{ scaleX }}
       />
 
-      <AnimatePresence mode="wait">
-        {showLoader ? (
-          <EntryLoader key="loader" onComplete={handleLoaderComplete} />
-        ) : (
-          <motion.div 
-            key="content"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          >
+      <motion.div
+        key="content"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      >
             <Navbar />
             
             {/* Hero Section */}
@@ -118,62 +100,52 @@ function App() {
                     <div className="inline-flex items-center gap-4 px-6 py-2.5 rounded-full bg-white/[0.03] border border-white/10 mb-10 hover:border-brand-accent/30 transition-all cursor-default group backdrop-blur-md">
                       <div className="w-2 h-2 rounded-full bg-brand-accent animate-pulse shadow-[0_0_15px_rgba(46,168,255,0.8)]" />
                       <span className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-mist/60 group-hover:text-brand-accent transition-colors">
-                        Liquid Digital Systems • AI Design • Web Lab
+                        BRAND STRATEGY • CREATIVE DESIGN • DIGITAL SYSTEMS
                       </span>
                     </div>
                   </motion.div>
                   
-                   <motion.h1 
+                  <motion.h1
                     variants={FADE_UP_VARIANTS}
-                    className="text-6xl md:text-8xl lg:text-9xl font-display font-bold text-white mb-10 leading-[0.9] tracking-tighter"
+                    className="max-w-5xl text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-8 leading-[0.98] tracking-tighter"
                   >
-                    Your brand deserves one clear message, one consistent style, and one <span className="text-brand-accent italic bg-clip-text text-transparent bg-gradient-to-r from-brand-accent to-brand-cyan drop-shadow-[0_0_30px_rgba(46,168,255,0.2)]">trusted digital experience.</span>
+                    We build brands people trust and <span className="text-brand-accent bg-clip-text text-transparent bg-gradient-to-r from-brand-accent to-brand-cyan">digital experiences that work.</span>
                   </motion.h1>
 
-                  <motion.p 
+                  <motion.p
                     variants={FADE_UP_VARIANTS}
-                    className="text-2xl md:text-3xl text-brand-mist/50 mb-8 max-w-4xl leading-relaxed italic font-medium tracking-tight"
+                    className="text-xl md:text-2xl text-brand-mist/75 mb-12 max-w-3xl leading-relaxed font-medium"
                   >
-                    BrandAs Media helps businesses create a unified digital presence across websites, social media, content, and automation — so your brand looks professional, communicates clearly, and works smarter online.
-                  </motion.p>
-                  
-                  <motion.p 
-                    variants={FADE_UP_VARIANTS}
-                    className="text-lg text-brand-mist/30 mb-16 max-w-2xl leading-relaxed italic"
-                  >
-                    From websites to brand visuals and AI-powered systems, we help you package your value properly across every digital platform.
+                    BrandAs Media brings brand identity, creative design, websites and AI-powered systems together to help businesses communicate clearly, earn trust and work smarter.
                   </motion.p>
 
                   <motion.div 
                     variants={FADE_UP_VARIANTS}
                     className="flex flex-col sm:flex-row gap-8 items-start sm:items-center"
                   >
-                    <a 
-                      href="#projects"
-                      className="px-12 py-6 accent-gradient text-white rounded-full font-black uppercase tracking-widest text-xs flex items-center justify-center gap-4 shadow-[0_0_50px_rgba(46,168,255,0.2)] hover:scale-105 active:scale-95 transition-all group relative overflow-hidden"
+                    <a
+                      href={MAIN_WHATSAPP_LINK}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-10 py-5 accent-gradient text-white rounded-full font-black uppercase tracking-widest text-xs flex items-center justify-center gap-4 shadow-[0_0_40px_rgba(46,168,255,0.2)] hover:scale-[1.03] active:scale-95 transition-all group relative overflow-hidden"
                     >
                       <div className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
-                      <span className="relative z-10">View Projects</span>
-                      <ArrowRight size={20} className="relative z-10 group-hover:translate-x-2 transition-transform" />
+                      <span className="relative z-10">Start a Project</span>
+                      <ArrowRight size={18} className="relative z-10 group-hover:translate-x-1 transition-transform" />
                     </a>
-                    
-                    <div className="flex items-center gap-6">
-                      <a 
-                        href={MAIN_WHATSAPP_LINK}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-black uppercase tracking-[0.3em] text-brand-mist/40 hover:text-brand-accent transition-all flex items-center gap-3 group"
-                      >
-                        <span className="w-8 h-[1px] bg-brand-mist/20 group-hover:w-12 group-hover:bg-brand-accent transition-all" />
-                        Message Us
-                      </a>
-                    </div>
+
+                    <a
+                      href="#projects"
+                      className="text-xs font-bold uppercase tracking-[0.2em] text-brand-mist/70 hover:text-brand-accent transition-colors"
+                    >
+                      Explore Our Work
+                    </a>
                   </motion.div>
                 </motion.div>
               </div>
             </section>
 
-            {/* The Diagnostic */}
+            {/* The Brand Opportunity */}
             <section className="py-40 relative bg-white/[0.01]">
               <div className="container mx-auto px-6">
                 <motion.div 
@@ -189,20 +161,20 @@ function App() {
                       className="inline-flex items-center gap-4 text-brand-primary font-black text-xs uppercase tracking-[0.4em] mb-10"
                     >
                       <Search size={20} />
-                      <span>The Diagnostic</span>
+                      <span>The Brand Opportunity</span>
                     </motion.div>
                     <motion.h2 
                       variants={FADE_UP_VARIANTS}
                       className="text-5xl md:text-6xl font-display font-bold text-white mb-10 leading-[1.1]"
                     >
-                      Good businesses should not look <span className="text-brand-accent italic underline decoration-brand-accent/30 underline-offset-8">ordinary</span> online.
+                      Your digital presence should reflect the quality of your work.
                     </motion.h2>
-                    <motion.div 
+                    <motion.div
                       variants={FADE_UP_VARIANTS}
-                      className="space-y-8 text-brand-mist/50 text-xl leading-relaxed italic font-medium"
+                      className="space-y-6 text-brand-mist/70 text-lg md:text-xl leading-relaxed"
                     >
-                      <p>"There is a painful gap between the real value of your business and how it appears to a stranger who just found your website."</p>
-                      <p>"Most brands fail because they look unreliable, complex, or outdated in the first 3 seconds of interaction."</p>
+                      <p>Your business may already deliver excellent work. But when your identity, website and communication feel disconnected, potential customers can struggle to recognise that value.</p>
+                      <p>We bring those touchpoints together so people can understand what you offer, trust what they see and know what to do next.</p>
                     </motion.div>
                   </div>
                   
@@ -215,9 +187,9 @@ function App() {
                         <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
                           <MousePointer2 size={80} />
                         </div>
-                        <h4 className="text-brand-mist/20 font-black text-[10px] uppercase tracking-[0.3em] mb-8">Before Packaging</h4>
+                        <h4 className="text-brand-mist/20 font-black text-[10px] uppercase tracking-[0.3em] mb-8">Before</h4>
                         <ul className="space-y-5">
-                          {['Scattered visuals', 'Confusing message', 'Manual stress', 'Broken trust'].map((item, i) => (
+                          {['Inconsistent brand visuals', 'Unclear messaging', 'Disconnected platforms', 'Repetitive manual tasks'].map((item, i) => (
                             <li key={i} className="flex items-center gap-4 text-brand-mist/30 text-sm italic">
                               <div className="w-1.5 h-1.5 rounded-full bg-brand-mist/10" />
                               {item}
@@ -229,9 +201,9 @@ function App() {
                         <div className="absolute top-0 right-0 p-6 text-brand-accent opacity-10 group-hover:opacity-20 transition-opacity">
                           <Fingerprint size={80} />
                         </div>
-                        <h4 className="text-brand-accent font-black text-[10px] uppercase tracking-[0.3em] mb-8">After BrandAs Media</h4>
+                        <h4 className="text-brand-accent font-black text-[10px] uppercase tracking-[0.3em] mb-8">With BrandAs Media</h4>
                         <ul className="space-y-5">
-                          {['Premium identity', 'Clean conversion', 'AI efficiency', 'Digital authority'].map((item, i) => (
+                          {['Consistent brand identity', 'Clear customer journeys', 'Connected digital tools', 'Smarter workflows'].map((item, i) => (
                             <li key={i} className="flex items-center gap-4 text-white text-sm font-bold">
                               <div className="w-2 h-2 rounded-full bg-brand-accent shadow-[0_0_15px_rgba(46,168,255,1)]" />
                               {item}
@@ -251,7 +223,7 @@ function App() {
                 <SectionHeading 
                   badge="Services"
                   title="What We Help Brands Build"
-                  subtitle="We help businesses move from scattered online presence to a clear, trusted, and unified digital experience."
+                  subtitle="From a stronger brand identity to websites and smarter workflows, we create digital solutions that help your business move forward."
                   centered
                 />
                 
@@ -430,8 +402,8 @@ function App() {
               <div className="container mx-auto px-6">
                 <SectionHeading 
                   badge="Our Process"
-                  title="How we package your brand."
-                  subtitle="A systematic approach to moving your business from ordinary to premium."
+                  title="A clear process. From idea to launch."
+                  subtitle="We start with your goals, shape the right solution, build it with care and help you launch with confidence."
                   centered
                 />
                 
@@ -445,10 +417,10 @@ function App() {
                   <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/5 to-transparent hidden lg:block" />
                   
                   {[
-                    { step: '01', title: 'Decode', desc: 'We audit your current presence to identify exactly where the trust is breaking.', icon: Search },
-                    { step: '02', title: 'Shape', desc: 'We design the visual identity and messaging that makes you look professional.', icon: Zap },
-                    { step: '03', title: 'Build', desc: 'We engineer the websites and systems that turn visitors into fans.', icon: Code2 },
-                    { step: '04', title: 'Launch', desc: 'We deploy and refine your new digital package for the world to see.', icon: MessageCircle }
+                    { step: '01', title: 'Understand', desc: 'We learn about your business, your audience and what you need to achieve.', icon: Search },
+                    { step: '02', title: 'Plan', desc: 'We define the direction, content and experience that best support your goals.', icon: Zap },
+                    { step: '03', title: 'Create', desc: 'We design and build the brand assets, website or digital system.', icon: Code2 },
+                    { step: '04', title: 'Launch', desc: 'We take your project live and help you move into the next stage.', icon: MessageCircle }
                   ].map((method, i) => (
                     <motion.div 
                       key={i}
@@ -489,10 +461,10 @@ function App() {
                     variants={FADE_UP_VARIANTS}
                     className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-10 leading-[0.95] tracking-tighter"
                   >
-                    Ready to make your brand look clearer and more trusted?
+                    Have a business goal in mind? Let's build the digital experience to move it forward.
                   </motion.h2>
-                  <motion.p variants={FADE_UP_VARIANTS} className="text-2xl text-brand-mist/50 mb-16 italic font-medium leading-relaxed max-w-3xl mx-auto">
-                    Message BrandAs Media for websites, brand visuals, AI automation, digital systems, and growth-focused online presence.
+                  <motion.p variants={FADE_UP_VARIANTS} className="text-lg md:text-xl text-brand-mist/75 mb-12 font-medium leading-relaxed max-w-3xl mx-auto">
+                    Tell us what you're working on. We'll help you find the right direction across brand identity, websites, creative campaigns or digital systems.
                   </motion.p>
                   
                   <motion.div 
@@ -507,7 +479,13 @@ function App() {
                     >
                       <div className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
                       <MessageCircle size={20} className="relative z-10" />
-                      <span className="relative z-10">Message BrandAs Media</span>
+                      <span className="relative z-10">Let's Discuss Your Project</span>
+                    </a>
+                    <a
+                      href="#projects"
+                      className="text-xs font-bold uppercase tracking-[0.2em] text-brand-mist/70 hover:text-brand-accent transition-colors"
+                    >
+                      Explore Our Work
                     </a>
                   </motion.div>
                 </motion.div>
@@ -523,7 +501,7 @@ function App() {
                       <div className="w-2 h-2 rounded-full bg-brand-accent shadow-[0_0_10px_rgba(46,168,255,1)]" />
                       <span className="tracking-tighter">BrandAs <span className="text-brand-accent">Media</span></span>
                     </div>
-                    <p className="text-sm text-brand-mist/20 font-medium tracking-[0.1em]">Packaging business value for digital authority.</p>
+                    <p className="text-sm text-brand-mist/20 font-medium tracking-[0.1em]">Brand strategy, creative design and digital experiences built to move business forward.</p>
                   </div>
                   
                   <div className="flex gap-12">
@@ -539,14 +517,12 @@ function App() {
                   </div>
 
                   <div className="text-brand-mist/10 text-[9px] font-black uppercase tracking-[0.6em]">
-                    © {new Date().getFullYear()} LAB PROTOCOL 4.0. AUTHORIZED ACCESS ONLY.
+                    © {new Date().getFullYear()} BrandAs Media. All rights reserved.
                   </div>
                 </div>
               </div>
             </footer>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </motion.div>
 
       <AnimatePresence>
         {selectedProject && (

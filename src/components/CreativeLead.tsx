@@ -24,7 +24,7 @@ export const CreativeLead = () => {
           <div className="lg:w-1/2 order-2 lg:order-1">
             <motion.div variants={FADE_UP_VARIANTS} className="inline-flex items-center gap-4 text-brand-primary font-black text-xs uppercase tracking-[0.4em] mb-10">
               <Sparkles size={20} />
-              <span>Behind BrandAs Media</span>
+              <span>Meet the Creative Lead</span>
             </motion.div>
 
             <motion.div variants={FADE_UP_VARIANTS} className="mb-12">
@@ -36,18 +36,18 @@ export const CreativeLead = () => {
               </p>
             </motion.div>
 
-            <motion.div variants={FADE_UP_VARIANTS} className="space-y-8 text-brand-mist/50 text-xl leading-relaxed italic font-medium mb-16">
+            <motion.div variants={FADE_UP_VARIANTS} className="space-y-6 text-brand-mist/75 text-lg md:text-xl leading-relaxed mb-12">
               <p>
-                BrandAs Media was built from a simple belief: many businesses already carry real value, but their digital presence does not always show it clearly.
+                BrandAs Media exists to help businesses communicate their value with clarity. A strong business deserves a digital presence that reflects the quality of its work.
               </p>
               <p>
-                Behind the work is Godshand, the Creative Lead shaping BrandAs Media’s direction across websites, media design, AI automation, and digital systems.
+                I'm Godshand, Creative Lead at BrandAs Media. I guide the creative direction across brand identity, websites, digital content and technology-led solutions.
               </p>
               <p>
-                One of the visions behind BrandAs Media is to help brands build a strong central message and express it consistently across every digital platform — creating a unified experience, a clear style, and an energy that people can instantly recognize and connect with.
+                I bring design and technology together to solve practical business problems — from how a brand presents itself to how customers discover it, engage with it and take action.
               </p>
               <p>
-                The goal is to help growing brands move from scattered ideas to structured digital presence — so they can look trusted, communicate clearly, and work smarter online.
+                Every project starts with understanding the goal, then shaping a solution that is clear, useful and built to work.
               </p>
             </motion.div>
 
@@ -59,7 +59,7 @@ export const CreativeLead = () => {
                 className="inline-flex items-center gap-4 px-12 py-6 accent-gradient text-white rounded-full font-black uppercase tracking-widest text-xs shadow-[0_0_50px_rgba(46,168,255,0.2)] hover:scale-105 active:scale-95 transition-all group"
               >
                 <MessageCircle size={20} className="group-hover:rotate-12 transition-transform" />
-                <span>Work With BrandAs Media</span>
+                <span>Start a Conversation</span>
               </a>
             </motion.div>
           </div>
@@ -111,7 +111,7 @@ export const CreativeLead = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="text-white font-display font-bold text-lg italic leading-tight">Godshand</h4>
-                      <p className="text-brand-accent text-[8px] font-black uppercase tracking-widest">Protocol Lead</p>
+                      <p className="text-brand-accent text-[8px] font-black uppercase tracking-widest">Creative Direction</p>
                     </div>
                     <div className="w-10 h-10 rounded-full bg-brand-accent/20 flex items-center justify-center text-brand-accent">
                       <Sparkles size={16} />
