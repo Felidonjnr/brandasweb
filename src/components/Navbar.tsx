@@ -24,6 +24,7 @@ export const Navbar = () => {
     { name: 'Home', href: '#the-lab' },
     { name: 'What We Do', href: '#what-we-do' },
     { name: 'Projects', href: '#projects' },
+    { name: 'New Year 2027', href: '/new-year-2027/' },
     { name: 'About', href: '#about' },
     { name: 'Contact', href: '#contact' }
   ];
