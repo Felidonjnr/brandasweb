@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ExternalLink, MessageCircle, CheckCircle2, Sparkles } from 'lucide-react';
+import { X, ExternalLink, MessageCircle, Sparkles, Lock, Clock, Globe, Cpu, Layout, BookOpen, Heart } from 'lucide-react';
 import { Project } from '../types';
 import { LIQUID_TRANSITION, BLUR_REVEAL_VARIANTS, STAGGER_CONTAINER, FADE_UP_VARIANTS } from '../lib/motion';
 
@@ -25,9 +25,13 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
         initial="hidden"
         animate="visible"
         exit="hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${project.title} project details`}
         className="relative w-full max-w-6xl bg-brand-deep border border-white/10 rounded-[4rem] overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.8)] max-h-[90vh] overflow-y-auto custom-scrollbar"
       >
-        <button 
+        <button
+          aria-label="Close project details"
           onClick={onClose}
           className="absolute top-8 right-8 z-10 p-4 rounded-full bg-black/50 text-white hover:bg-brand-accent transition-all duration-500 backdrop-blur-md border border-white/10"
         >
@@ -36,16 +40,33 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
 
         <div className="flex flex-col lg:flex-row h-full">
           {/* Visual Side */}
-          <div className="lg:w-1/2 relative bg-brand-royal/10">
-            <motion.img 
-              initial={{ scale: 1.1, opacity: 0 }}
-              animate={{ scale: 1, opacity: 0.8 }}
-              transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-              src={project.image} 
-              alt={project.title}
-              className="w-full h-full object-cover min-h-[400px] lg:min-h-full opacity-60 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition-all duration-1000"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-deep via-transparent to-transparent lg:bg-gradient-to-r" />
+          <div className="lg:w-1/2 relative bg-brand-royal/10 min-h-[400px] lg:min-h-full">
+            {project.image ? (
+              <motion.img
+                initial={{ scale: 1.1, opacity: 0 }}
+                animate={{ scale: 1, opacity: 0.8 }}
+                transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover min-h-[400px] lg:min-h-full opacity-60 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition-all duration-1000"
+              />
+            ) : (
+              <div className="w-full h-full min-h-[400px] flex items-center justify-center p-10 bg-[radial-gradient(circle_at_center,_rgba(46,168,255,0.16)_0%,_transparent_70%)]">
+                <div className="text-center">
+                  <div className="w-24 h-24 mx-auto mb-8 rounded-3xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent">
+                    {project.visualType === 'website' ? <Globe size={44} /> :
+                     project.visualType?.includes('ai') ? <Cpu size={44} /> :
+                     project.visualType === 'education-tech' ? <BookOpen size={44} /> :
+                     project.visualType === 'personalized-experience' ? <Heart size={44} /> :
+                     <Layout size={44} />}
+                  </div>
+                  <p className="text-brand-cyan text-[10px] font-black uppercase tracking-[0.3em] mb-3">{project.category}</p>
+                  <h3 className="text-2xl font-display font-bold text-white">{project.title}</h3>
+                  <p className="mt-3 text-sm text-brand-mist/40">Project preview image coming soon.</p>
+                </div>
+              </div>
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-deep via-transparent to-transparent lg:bg-gradient-to-r pointer-events-none" />
           </div>
 
           {/* Content Side */}
@@ -117,8 +138,8 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                 variants={FADE_UP_VARIANTS}
                 className="flex flex-col sm:flex-row gap-6"
               >
-                {project.liveUrl && (
-                  <motion.a 
+                {project.accessType === 'public' && project.liveUrl && (
+                  <motion.a
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     href={project.liveUrl}
@@ -129,6 +150,23 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                     Launch Work
                     <ExternalLink size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </motion.a>
+                )}
+                {project.accessType === 'protected' && (
+                  <a
+                    href="https://wa.me/2348024646351?text=Hello%20BrandAs%20Media%2C%20I%27d%20like%20to%20request%20access%20to%20a%20protected%20project%20preview."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 px-10 py-5 bg-orange-500/15 hover:bg-orange-500/25 text-orange-100 rounded-full font-black uppercase tracking-widest text-xs flex items-center justify-center gap-3 border border-orange-400/20 transition-colors"
+                  >
+                    <Lock size={16} />
+                    Request Access
+                  </a>
+                )}
+                {project.accessType === 'coming-soon' && (
+                  <div className="flex-1 px-10 py-5 bg-white/5 text-brand-mist/40 rounded-full font-black uppercase tracking-widest text-xs flex items-center justify-center gap-3 border border-white/10">
+                    <Clock size={16} />
+                    Preview Coming Soon
+                  </div>
                 )}
                 <motion.a 
                    whileHover={{ scale: 1.05 }}
