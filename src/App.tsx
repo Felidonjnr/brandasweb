@@ -264,121 +264,123 @@ const SHOW_PORTFOLIO = false; // Set to true when the refreshed portfolio is rea
             <CreativeLead />
 
                         {SHOW_PORTFOLIO ? (
-            {/* Portfolio */}
-            <section id="projects" className="py-32 md:py-40 bg-brand-royal/5 relative overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,_rgba(46,168,255,0.09)_0%,_transparent_45%)] pointer-events-none" />
-              <div className="container mx-auto px-6 relative z-10">
-                <div className="max-w-3xl mb-14">
-                  <div className="inline-flex items-center gap-3 text-brand-cyan font-black text-[10px] uppercase tracking-[0.35em] mb-6">
-                    <FileCode size={17} />
-                    <span>Selected work · {portfolioProjects.length} projects</span>
-                  </div>
-                  <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-6 leading-[1.02] tracking-tight">
-                    Work that moves ideas forward.
-                  </h2>
-                  <p className="text-brand-mist/55 text-base md:text-lg leading-relaxed max-w-2xl">
-                    Explore websites, digital experiences and AI-powered systems. Each project opens into a closer look at the brief, BrandAs Media’s contribution and the tools behind the build.
-                  </p>
-                </div>
-
-                <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 mb-10">
-                  <div className="flex flex-wrap gap-2">
-                    {filters.map((filter) => {
-                      const count = filter === 'All work'
-                        ? portfolioProjects.length
-                        : portfolioProjects.filter((project) => project.category === filter).length;
-                      return (
-                        <button
-                          key={filter}
-                          onClick={() => setActiveFilter(filter)}
-                          aria-pressed={activeFilter === filter}
-                          className={`inline-flex items-center gap-2 px-4 md:px-5 py-3 rounded-full text-[10px] md:text-[11px] font-bold tracking-wide transition-all border ${
-                            activeFilter === filter
-                              ? 'bg-brand-accent text-white border-brand-accent shadow-[0_8px_28px_rgba(46,168,255,0.2)]'
-                              : 'bg-white/[0.025] text-brand-mist/55 border-white/10 hover:border-brand-accent/40 hover:text-white'
-                          }`}
-                        >
-                          <span>{filter}</span>
-                          <span className={`text-[9px] tabular-nums ${activeFilter === filter ? 'text-white/75' : 'text-brand-mist/30'}`}>{count}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <label className="relative block w-full xl:max-w-sm">
-                    <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-mist/35" />
-                    <input
-                      type="search"
-                      value={searchQuery}
-                      onChange={(event) => setSearchQuery(event.target.value)}
-                      placeholder="Search projects, services or tools"
-                      aria-label="Search portfolio projects"
-                      className="w-full pl-11 pr-5 py-3.5 rounded-full bg-white/[0.035] border border-white/10 text-sm text-white placeholder:text-brand-mist/30 outline-none focus:border-brand-accent/50 transition-colors"
-                    />
-                  </label>
-                </div>
-
-                <div className="flex items-center justify-between gap-4 mb-6">
-                  <p className="text-[11px] text-brand-mist/35">
-                    Showing <span className="text-brand-mist/75 font-semibold">{filteredProjects.length}</span> of {portfolioProjects.length} projects
-                  </p>
-                  {(searchQuery || activeFilter !== 'All work') && (
-                    <button
-                      onClick={() => { setSearchQuery(''); setActiveFilter('All work'); }}
-                      className="text-[10px] font-bold uppercase tracking-widest text-brand-cyan hover:text-white transition-colors"
-                    >
-                      Clear filters
-                    </button>
-                  )}
-                </div>
-
-                <motion.div layout className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
-                  <AnimatePresence mode="popLayout">
-                    {filteredProjects.map((project) => (
-                      <ProjectCard
-                        key={project.title}
-                        project={project}
-                        onViewDetails={setSelectedProject}
-                      />
-                    ))}
-                  </AnimatePresence>
-
-                  {filteredProjects.length === 0 && (
-                    <div className="col-span-full rounded-3xl border border-white/10 bg-white/[0.025] px-7 py-14 md:px-12 text-center">
-                      <p className="text-brand-cyan text-[10px] font-black uppercase tracking-[0.3em] mb-4">
-                        {activeFilter === 'Graphic Design' ? 'Graphic design gallery' : 'No matching projects'}
-                      </p>
-                      <h3 className="text-2xl md:text-3xl font-display font-semibold text-white mb-4">
-                        {activeFilter === 'Graphic Design' ? 'Creative work is being curated.' : 'Try another search.'}
-                      </h3>
-                      <p className="max-w-xl mx-auto text-sm md:text-base text-brand-mist/45 leading-relaxed mb-8">
-                        {activeFilter === 'Graphic Design'
-                          ? 'Brand identities, campaign artwork and social creatives will be presented in their own gallery. This section is kept separate rather than filled with unrelated project images.'
-                          : 'No projects match those words in this category. Clear the search or browse all selected work.'}
-                      </p>
-                      <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                        <button
-                          onClick={() => { setSearchQuery(''); setActiveFilter('All work'); }}
-                          className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-[10px] font-bold uppercase tracking-widest border border-white/10 transition-colors"
-                        >
-                          Browse all work
-                        </button>
-                        {activeFilter === 'Graphic Design' && (
-                          <a
-                            href={MAIN_WHATSAPP_LINK}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-6 py-3 rounded-full accent-gradient text-white text-[10px] font-bold uppercase tracking-widest inline-flex items-center gap-2"
-                          >
-                            Request design samples <ArrowRight size={14} />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </motion.div>
-              </div>
-            </section>
+            <>
+                            
+                          <section id="projects" className="py-32 md:py-40 bg-brand-royal/5 relative overflow-hidden">
+                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,_rgba(46,168,255,0.09)_0%,_transparent_45%)] pointer-events-none" />
+                            <div className="container mx-auto px-6 relative z-10">
+                              <div className="max-w-3xl mb-14">
+                                <div className="inline-flex items-center gap-3 text-brand-cyan font-black text-[10px] uppercase tracking-[0.35em] mb-6">
+                                  <FileCode size={17} />
+                                  <span>Selected work · {portfolioProjects.length} projects</span>
+                                </div>
+                                <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-6 leading-[1.02] tracking-tight">
+                                  Work that moves ideas forward.
+                                </h2>
+                                <p className="text-brand-mist/55 text-base md:text-lg leading-relaxed max-w-2xl">
+                                  Explore websites, digital experiences and AI-powered systems. Each project opens into a closer look at the brief, BrandAs Media’s contribution and the tools behind the build.
+                                </p>
+                              </div>
+              
+                              <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 mb-10">
+                                <div className="flex flex-wrap gap-2">
+                                  {filters.map((filter) => {
+                                    const count = filter === 'All work'
+                                      ? portfolioProjects.length
+                                      : portfolioProjects.filter((project) => project.category === filter).length;
+                                    return (
+                                      <button
+                                        key={filter}
+                                        onClick={() => setActiveFilter(filter)}
+                                        aria-pressed={activeFilter === filter}
+                                        className={`inline-flex items-center gap-2 px-4 md:px-5 py-3 rounded-full text-[10px] md:text-[11px] font-bold tracking-wide transition-all border ${
+                                          activeFilter === filter
+                                            ? 'bg-brand-accent text-white border-brand-accent shadow-[0_8px_28px_rgba(46,168,255,0.2)]'
+                                            : 'bg-white/[0.025] text-brand-mist/55 border-white/10 hover:border-brand-accent/40 hover:text-white'
+                                        }`}
+                                      >
+                                        <span>{filter}</span>
+                                        <span className={`text-[9px] tabular-nums ${activeFilter === filter ? 'text-white/75' : 'text-brand-mist/30'}`}>{count}</span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+              
+                                <label className="relative block w-full xl:max-w-sm">
+                                  <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-mist/35" />
+                                  <input
+                                    type="search"
+                                    value={searchQuery}
+                                    onChange={(event) => setSearchQuery(event.target.value)}
+                                    placeholder="Search projects, services or tools"
+                                    aria-label="Search portfolio projects"
+                                    className="w-full pl-11 pr-5 py-3.5 rounded-full bg-white/[0.035] border border-white/10 text-sm text-white placeholder:text-brand-mist/30 outline-none focus:border-brand-accent/50 transition-colors"
+                                  />
+                                </label>
+                              </div>
+              
+                              <div className="flex items-center justify-between gap-4 mb-6">
+                                <p className="text-[11px] text-brand-mist/35">
+                                  Showing <span className="text-brand-mist/75 font-semibold">{filteredProjects.length}</span> of {portfolioProjects.length} projects
+                                </p>
+                                {(searchQuery || activeFilter !== 'All work') && (
+                                  <button
+                                    onClick={() => { setSearchQuery(''); setActiveFilter('All work'); }}
+                                    className="text-[10px] font-bold uppercase tracking-widest text-brand-cyan hover:text-white transition-colors"
+                                  >
+                                    Clear filters
+                                  </button>
+                                )}
+                              </div>
+              
+                              <motion.div layout className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
+                                <AnimatePresence mode="popLayout">
+                                  {filteredProjects.map((project) => (
+                                    <ProjectCard
+                                      key={project.title}
+                                      project={project}
+                                      onViewDetails={setSelectedProject}
+                                    />
+                                  ))}
+                                </AnimatePresence>
+              
+                                {filteredProjects.length === 0 && (
+                                  <div className="col-span-full rounded-3xl border border-white/10 bg-white/[0.025] px-7 py-14 md:px-12 text-center">
+                                    <p className="text-brand-cyan text-[10px] font-black uppercase tracking-[0.3em] mb-4">
+                                      {activeFilter === 'Graphic Design' ? 'Graphic design gallery' : 'No matching projects'}
+                                    </p>
+                                    <h3 className="text-2xl md:text-3xl font-display font-semibold text-white mb-4">
+                                      {activeFilter === 'Graphic Design' ? 'Creative work is being curated.' : 'Try another search.'}
+                                    </h3>
+                                    <p className="max-w-xl mx-auto text-sm md:text-base text-brand-mist/45 leading-relaxed mb-8">
+                                      {activeFilter === 'Graphic Design'
+                                        ? 'Brand identities, campaign artwork and social creatives will be presented in their own gallery. This section is kept separate rather than filled with unrelated project images.'
+                                        : 'No projects match those words in this category. Clear the search or browse all selected work.'}
+                                    </p>
+                                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                                      <button
+                                        onClick={() => { setSearchQuery(''); setActiveFilter('All work'); }}
+                                        className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-[10px] font-bold uppercase tracking-widest border border-white/10 transition-colors"
+                                      >
+                                        Browse all work
+                                      </button>
+                                      {activeFilter === 'Graphic Design' && (
+                                        <a
+                                          href={MAIN_WHATSAPP_LINK}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="px-6 py-3 rounded-full accent-gradient text-white text-[10px] font-bold uppercase tracking-widest inline-flex items-center gap-2"
+                                        >
+                                          Request design samples <ArrowRight size={14} />
+                                        </a>
+                                      )}
+                                    </div>
+                                  </div>
+                                )}
+                              </motion.div>
+                            </div>
+                          </section>
+            </>
           ) : (
             <section id="projects" className="py-28 md:py-36 bg-brand-royal/5 relative overflow-hidden">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,_rgba(46,168,255,0.09)_0%,_transparent_45%)] pointer-events-none" />
