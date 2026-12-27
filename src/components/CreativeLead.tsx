@@ -93,7 +93,8 @@ export const CreativeLead = () => {
                     alt="Godshand - Creative Lead"
                     className="w-full h-full object-cover mix-blend-luminosity hover:mix-blend-normal transition-all duration-1000 scale-105 group-hover:scale-100 contrast-[1.1] brightness-[0.8] saturate-0 hover:saturate-100"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800';
+                      // Never replace the Creative Lead's portrait with an unrelated stock photo.
+                      (e.currentTarget as HTMLImageElement).style.display = 'none';
                     }}
                   />
                   {/* Digital Lab Overlays */}
