@@ -24,7 +24,9 @@ import { CreativeLead } from './components/CreativeLead';
 import { Project, SERVICES, PROJECTS, DIGITAL_MOMENTS } from './types';
 import { LIQUID_TRANSITION, FADE_UP_VARIANTS, STAGGER_CONTAINER, BLUR_REVEAL_VARIANTS } from './lib/motion';
 
-const SHOW_PORTFOLIO = false; // Set to true when the refreshed portfolio is ready to publish.\n\nfunction App() {
+const SHOW_PORTFOLIO = false; // Set to true when the refreshed portfolio is ready to publish.
+
+function App() {
   const [activeFilter, setActiveFilter] = useState('All work');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
