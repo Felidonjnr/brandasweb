@@ -36,6 +36,7 @@ export interface DigitalMoment {
 }
 
 export interface Service {
+  slug: string;
   toolName: string;
   title: string;
   description: string;
@@ -286,24 +287,28 @@ export const DIGITAL_MOMENTS: DigitalMoment[] = [
 
 export const SERVICES: Service[] = [
   {
+    slug: 'brand-identity',
     toolName: 'Branding',
     title: 'Brand Identity & Creative Design',
     description: 'Brand identities, marketing graphics, social content and campaign visuals that make your business look consistent and memorable.',
     icon: 'Palette'
   },
   {
+    slug: 'websites',
     toolName: 'Web',
     title: 'Websites & Digital Experiences',
     description: 'Fast, mobile-friendly websites and landing pages that explain what you offer, build trust and make it easy for customers to take the next step.',
     icon: 'Globe'
   },
   {
+    slug: 'ai-automation',
     toolName: 'Automation',
     title: 'AI & Business Automation',
     description: 'Practical AI assistants and automated workflows that reduce repetitive work, support customers and keep operations moving.',
     icon: 'Cpu'
   },
   {
+    slug: 'digital-growth',
     toolName: 'Growth',
     title: 'Digital Growth & Campaigns',
     description: 'Campaigns, lead-capture journeys and conversion-focused digital experiences that help more of the right people discover and choose your business.',

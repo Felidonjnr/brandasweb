@@ -1,20 +1,35 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# BrandAs Media website
 
-# Run and deploy your AI Studio app
+The BrandAs Media marketing website is a Vite, React and TypeScript multi-page application deployed on Vercel.
 
-This contains everything you need to run your app locally.
+## Local development
 
-View your app in AI Studio: https://ai.studio/apps/ec6ed157-e143-45b2-896a-99fddeb6ef64
+```bash
+npm install
+npm run dev
+```
 
-## Run Locally
+## Quality checks
 
-**Prerequisites:**  Node.js
+```bash
+npm run typecheck
+npm test
+npm run build
+```
 
+The production build runs the TypeScript check and route/enquiry tests before creating the static site in `dist/`.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Site structure
+
+- `/` — BrandAs Media homepage
+- `/services/brand-identity/` — Brand identity and creative design
+- `/services/websites/` — Website design and digital experiences
+- `/services/ai-automation/` — AI and business automation
+- `/services/digital-growth/` — Digital growth and campaigns
+- `/contact/` — Structured project enquiry
+
+The contact form prepares an enquiry in WhatsApp. It does not store submissions on a server.
+
+## Deployment and measurement
+
+GitHub's `main` branch is connected to the BrandAs Media Vercel production project. Vercel Web Analytics and Speed Insights are included in the React entry point.

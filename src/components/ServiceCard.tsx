@@ -54,13 +54,11 @@ export const ServiceCard = ({ service, index }: ServiceCardProps) => {
           <Zap size={14} />
           <span>Designed around your goals</span>
         </div>
-        <a 
-          href="https://wa.me/2348024646351?text=Hello%20BrandAs%20Media%2C%20I%27m%20interested%20in%20one%20of%20your%20services%20and%20would%20like%20to%20discuss%20my%20project." 
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full py-4 bg-white/5 hover:bg-brand-accent/20 text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3 group/btn border border-white/10"
+        <a
+          href={`/services/${service.slug}/`}
+          className="w-full py-4 bg-white/5 hover:bg-brand-accent/20 text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.16em] transition-all flex items-center justify-center gap-3 group/btn border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
         >
-          <span>Discuss This Service</span>
+          <span>Explore This Service</span>
           <ChevronRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
         </a>
       </div>

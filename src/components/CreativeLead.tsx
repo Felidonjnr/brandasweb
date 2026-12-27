@@ -89,8 +89,14 @@ export const CreativeLead = () => {
                 {/* The Image Container */}
                 <div className="absolute inset-0 bg-brand-deep">
                   <img 
-                    src="https://res.cloudinary.com/drcroxtgs/image/upload/v1777937731/image_1776061059753_a41czu.jpg" 
-                    alt="Godshand - Creative Lead"
+                    src="https://res.cloudinary.com/drcroxtgs/image/upload/f_auto,q_auto,w_960,c_limit/v1777937731/image_1776061059753_a41czu.jpg"
+                    alt="Godshand, Creative Lead at BrandAs Media"
+                    width="768"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                    sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 90vw"
                     className="w-full h-full object-cover mix-blend-luminosity hover:mix-blend-normal transition-all duration-1000 scale-105 group-hover:scale-100 contrast-[1.1] brightness-[0.8] saturate-0 hover:saturate-100"
                     onError={(e) => {
                       // Never replace the Creative Lead's portrait with an unrelated stock photo.

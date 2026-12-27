@@ -61,7 +61,11 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                 animate={{ scale: 1, opacity: 0.9 }}
                 transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
                 src={project.image}
-                alt={`Live website screenshot: ${project.title}`}
+                alt={`Project preview: ${project.title}`}
+                width={1200}
+                height={800}
+                loading="eager"
+                decoding="async"
                 onError={(event) => { event.currentTarget.style.display = 'none'; }}
                 className="absolute inset-0 z-[1] w-full h-full min-h-[400px] lg:min-h-full object-cover transition-all duration-1000"
               />

@@ -54,9 +54,16 @@ export const ProjectCard = ({ project, onViewDetails }: ProjectCardProps) => {
         {project.image && (
           <img
             src={project.image}
-            alt={`Live website screenshot: ${project.title}`}
+            srcSet={project.image.includes('/width/1200/')
+              ? `${project.image.replace('/width/1200/', '/width/640/')} 640w, ${project.image} 1200w`
+              : undefined}
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            width={1200}
+            height={750}
+            alt={`Project preview: ${project.title}`}
             loading="lazy"
             decoding="async"
+            fetchPriority="low"
             onError={(event) => { event.currentTarget.style.display = 'none'; }}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105"
           />

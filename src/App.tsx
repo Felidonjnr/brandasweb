@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
+import { track } from '@vercel/analytics';
 import { 
   MessageCircle, 
   ArrowRight, 
@@ -18,15 +19,20 @@ import {
 import { Navbar } from './components/Navbar';
 import { ServiceCard } from './components/ServiceCard';
 import { ProjectCard } from './components/ProjectCard';
-import { ProjectModal } from './components/ProjectModal';
+import { getServicePageByPath, normalizeRoutePath } from './lib/siteRoutes';
 import { SectionHeading } from './components/SectionHeading';
 import { CreativeLead } from './components/CreativeLead';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { Project, SERVICES, PROJECTS, DIGITAL_MOMENTS } from './types';
 import { LIQUID_TRANSITION, FADE_UP_VARIANTS, STAGGER_CONTAINER, BLUR_REVEAL_VARIANTS } from './lib/motion';
 
+const ProjectModal = lazy(() => import('./components/ProjectModal').then((module) => ({ default: module.ProjectModal })));
+const ServicePage = lazy(() => import('./pages/ServicePage').then((module) => ({ default: module.ServicePage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })));
+
 const SHOW_PORTFOLIO = false; // Set to true when the refreshed portfolio is ready to publish.
 
-function App() {
+function HomePage() {
   const [activeFilter, setActiveFilter] = useState('All work');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -146,9 +152,8 @@ function App() {
                     className="flex flex-col sm:flex-row gap-8 items-start sm:items-center"
                   >
                     <a
-                      href={MAIN_WHATSAPP_LINK}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="/contact/"
+                      onClick={() => track("primary_cta_click", { location: "hero" })}
                       className="px-10 py-5 accent-gradient text-white rounded-full font-black uppercase tracking-widest text-xs flex items-center justify-center gap-4 shadow-[0_0_40px_rgba(46,168,255,0.2)] hover:scale-[1.03] active:scale-95 transition-all group relative overflow-hidden"
                     >
                       <div className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
@@ -157,10 +162,10 @@ function App() {
                     </a>
 
                     <a
-                      href="#projects"
+                      href="#what-we-do"
                       className="text-xs font-bold uppercase tracking-[0.2em] text-brand-mist/70 hover:text-brand-accent transition-colors"
                     >
-                      Explore Our Work
+                      Explore Our Services
                     </a>
                   </motion.div>
                 </motion.div>
@@ -264,6 +269,7 @@ function App() {
             </section>
 
             <CreativeLead />
+            <TestimonialsSection />
 
                         {SHOW_PORTFOLIO ? (
             <>
@@ -497,10 +503,9 @@ function App() {
                     variants={FADE_UP_VARIANTS}
                     className="flex flex-col sm:flex-row gap-8 justify-center items-center"
                   >
-                    <a 
-                      href={MAIN_WHATSAPP_LINK} 
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <a
+                      href="/contact/"
+                      onClick={() => track("primary_cta_click", { location: "final_cta" })}
                       className="px-14 py-6 accent-gradient text-white rounded-full font-black uppercase tracking-widest text-xs flex items-center justify-center gap-4 shadow-[0_0_50px_rgba(46,168,255,0.3)] hover:scale-105 active:scale-95 transition-all group relative overflow-hidden"
                     >
                       <div className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
@@ -508,10 +513,10 @@ function App() {
                       <span className="relative z-10">Let's Discuss Your Project</span>
                     </a>
                     <a
-                      href="#projects"
+                      href="#what-we-do"
                       className="text-xs font-bold uppercase tracking-[0.2em] text-brand-mist/70 hover:text-brand-accent transition-colors"
                     >
-                      Explore Our Work
+                      Explore Our Services
                     </a>
                   </motion.div>
                 </motion.div>
@@ -531,10 +536,10 @@ function App() {
                   </div>
                   
                   <div className="flex gap-12">
-                    {['Home', 'What We Do', 'Projects', 'About', 'Contact'].map((link) => (
+                    {['Home', 'Services', 'About', 'Contact'].map((link) => (
                       <a 
                         key={link} 
-                        href={link === 'Home' ? '#the-lab' : `#${link.toLowerCase().replace(/ /g, '-')}`} 
+                        href={link === 'Home' ? '#the-lab' : link === 'Services' ? '#what-we-do' : link === 'Contact' ? '/contact/' : '#about'} 
                         className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-mist/30 hover:text-brand-accent transition-all duration-500"
                       >
                         {link}
@@ -552,14 +557,23 @@ function App() {
 
       <AnimatePresence>
         {SHOW_PORTFOLIO && selectedProject && (
-          <ProjectModal 
-            project={selectedProject} 
-            onClose={() => setSelectedProject(null)} 
-          />
+          <Suspense fallback={null}>
+            <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+          </Suspense>
         )}
       </AnimatePresence>
     </div>
   );
 }
 
+function RouteFallback() {
+  return <main className="flex min-h-screen items-center justify-center bg-brand-deep px-6 text-center text-brand-mist"><p className="text-sm text-brand-mist/75">Loading BrandAs Media…</p></main>;
+}
+function App() {
+  const routePath = normalizeRoutePath(window.location.pathname);
+  const service = getServicePageByPath(routePath);
+  if (service) return <Suspense fallback={<RouteFallback />}><ServicePage service={service} /></Suspense>;
+  if (routePath === "/contact") return <Suspense fallback={<RouteFallback />}><ContactPage /></Suspense>;
+  return <HomePage />;
+}
 export default App;
