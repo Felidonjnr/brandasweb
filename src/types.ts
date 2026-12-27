@@ -79,7 +79,7 @@ export const PROJECTS: Project[] = [
       "AI provider support direction"
     ],
     stack: ["React", "Firebase", "Firestore", "Firebase Auth", "Claude API", "DeepSeek API", "Vercel"],
-    liveUrl: "https://light-assembly-media-portal.vercel.app/",
+    liveUrl: "https://labc-media-portal.vercel.app/",
     accessType: "public",
     visualType: "digital-system"
   },
@@ -139,7 +139,6 @@ export const PROJECTS: Project[] = [
       "Pause/resume controls"
     ],
     stack: ["Python", "Telethon", "FastAPI", "Supabase", "React", "Railway", "Vercel", "Claude Haiku"],
-    liveUrl: "https://telegramai.vercel.app/",
     accessType: "protected",
     visualType: "ai-automation"
   },
