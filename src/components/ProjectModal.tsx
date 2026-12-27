@@ -48,7 +48,8 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                 transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
                 src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover min-h-[400px] lg:min-h-full opacity-60 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition-all duration-1000"
+                onError={(event) => { event.currentTarget.style.display = 'none'; }}
+                className="w-full h-full object-cover min-h-[400px] lg:min-h-full opacity-80 transition-all duration-1000"
               />
             ) : (
               <div className="w-full h-full min-h-[400px] flex items-center justify-center p-10 bg-[radial-gradient(circle_at_center,_rgba(46,168,255,0.16)_0%,_transparent_70%)]">
@@ -78,7 +79,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
             >
               <motion.div variants={FADE_UP_VARIANTS} className="inline-flex items-center gap-4 px-6 py-2 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-brand-accent text-[10px] font-black uppercase tracking-[0.4em] mb-12">
                 <Sparkles size={14} />
-                <span>Selected Transformation</span>
+                <span>Project Case Study</span>
               </motion.div>
               
               <motion.h2 variants={FADE_UP_VARIANTS} className="text-5xl md:text-6xl font-display font-bold text-white mb-8 italic tracking-tighter leading-none">
@@ -90,7 +91,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                   {project.category}
                 </span>
                 <span className="px-5 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-[9px] font-black uppercase tracking-[0.2em] text-brand-primary italic">
-                  Premium Delivery
+                  {project.status}
                 </span>
               </motion.div>
 
@@ -176,7 +177,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                   rel="noopener noreferrer"
                   className="flex-1 px-10 py-5 bg-white/5 hover:bg-brand-accent/20 text-white rounded-full font-black uppercase tracking-widest text-xs flex items-center justify-center gap-4 transition-all border border-white/10"
                 >
-                  Discuss Lab
+                  Discuss a Similar Project
                   <MessageCircle size={18} />
                 </motion.a>
               </motion.div>
