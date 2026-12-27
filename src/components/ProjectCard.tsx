@@ -52,7 +52,10 @@ export const ProjectCard = ({ project, onViewDetails }: ProjectCardProps) => {
           <img 
             src={project.image} 
             alt={project.title} 
-            className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110"
+            loading="lazy"
+            decoding="async"
+            onError={(event) => { event.currentTarget.style.display = 'none'; }}
+            className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105"
           />
         ) : (
           <VisualPlaceholder type={project.visualType} />
