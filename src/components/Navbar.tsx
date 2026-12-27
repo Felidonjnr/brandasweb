@@ -44,7 +44,7 @@ export const Navbar = () => {
             ? 'bg-brand-deep/80 border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)]' 
             : 'bg-transparent border-transparent'
         }`}>
-          <a href="#" className="flex items-center gap-3 group">
+          <a href="#the-lab" className="flex items-center gap-3 group">
             <motion.div 
               whileHover={{ scale: 1.2, rotate: 180 }}
               transition={LIQUID_TRANSITION}
@@ -87,6 +87,8 @@ export const Navbar = () => {
 
             <button 
               className="md:hidden text-brand-mist/60 hover:text-white transition-colors"
+              aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? <X /> : <Menu />}
