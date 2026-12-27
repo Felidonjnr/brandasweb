@@ -530,7 +530,7 @@ function App() {
                     {['Home', 'What We Do', 'Projects', 'About', 'Contact'].map((link) => (
                       <a 
                         key={link} 
-                        href={`#${link.toLowerCase().replace(/ /g, '-')}`} 
+                        href={link === 'Home' ? '#the-lab' : `#${link.toLowerCase().replace(/ /g, '-')}`} 
                         className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-mist/30 hover:text-brand-accent transition-all duration-500"
                       >
                         {link}
