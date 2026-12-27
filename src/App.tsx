@@ -8,25 +8,18 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { 
   MessageCircle, 
   ArrowRight, 
-  Sparkles, 
-  Cpu, 
   Zap, 
-  Layers, 
   Code2, 
   MousePointer2,
   Fingerprint,
   Search,
-  FileCode,
-  Loader2,
-  Clock,
-  ExternalLink
+  FileCode
 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { ServiceCard } from './components/ServiceCard';
 import { ProjectCard } from './components/ProjectCard';
 import { ProjectModal } from './components/ProjectModal';
 import { SectionHeading } from './components/SectionHeading';
-import { DigitalMomentCard } from './components/DigitalMomentCard';
 import { CreativeLead } from './components/CreativeLead';
 import { Project, SERVICES, PROJECTS, DIGITAL_MOMENTS } from './types';
 import { LIQUID_TRANSITION, FADE_UP_VARIANTS, STAGGER_CONTAINER, BLUR_REVEAL_VARIANTS } from './lib/motion';
