@@ -48,14 +48,18 @@ export const ProjectCard = ({ project, onViewDetails }: ProjectCardProps) => {
       className="group flex flex-col h-full bg-brand-royal/10 rounded-[3rem] overflow-hidden border border-white/5 hover:border-brand-accent/30 transition-shadow duration-500 hover:shadow-[0_0_50px_rgba(46,168,255,0.15)] relative backdrop-blur-sm"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
-        {project.image ? (
-          <img 
-            src={project.image} 
-            alt={project.title} 
-            className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110"
-          />
-        ) : (
+        <div className="absolute inset-0">
           <VisualPlaceholder type={project.visualType} />
+        </div>
+        {project.image && (
+          <img
+            src={project.image}
+            alt={`Live website screenshot: ${project.title}`}
+            loading="lazy"
+            decoding="async"
+            onError={(event) => { event.currentTarget.style.display = 'none'; }}
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105"
+          />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-brand-deep via-brand-deep/20 to-transparent opacity-80" />
         

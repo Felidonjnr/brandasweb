@@ -41,30 +41,30 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
         <div className="flex flex-col lg:flex-row h-full">
           {/* Visual Side */}
           <div className="lg:w-1/2 relative bg-brand-royal/10 min-h-[400px] lg:min-h-full">
-            {project.image ? (
+            <div className="absolute inset-0 w-full h-full min-h-[400px] flex items-center justify-center p-10 bg-[radial-gradient(circle_at_center,_rgba(46,168,255,0.16)_0%,_transparent_70%)]">
+              <div className="text-center">
+                <div className="w-24 h-24 mx-auto mb-8 rounded-3xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent">
+                  {project.visualType === 'website' ? <Globe size={44} /> :
+                   project.visualType?.includes('ai') ? <Cpu size={44} /> :
+                   project.visualType === 'education-tech' ? <BookOpen size={44} /> :
+                   project.visualType === 'personalized-experience' ? <Heart size={44} /> :
+                   <Layout size={44} />}
+                </div>
+                <p className="text-brand-cyan text-[10px] font-black uppercase tracking-[0.3em] mb-3">{project.category}</p>
+                <h3 className="text-2xl font-display font-bold text-white">{project.title}</h3>
+                <p className="mt-3 text-sm text-brand-mist/40">Project preview image coming soon.</p>
+              </div>
+            </div>
+            {project.image && (
               <motion.img
                 initial={{ scale: 1.1, opacity: 0 }}
-                animate={{ scale: 1, opacity: 0.8 }}
+                animate={{ scale: 1, opacity: 0.9 }}
                 transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
                 src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover min-h-[400px] lg:min-h-full opacity-60 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition-all duration-1000"
+                alt={`Live website screenshot: ${project.title}`}
+                onError={(event) => { event.currentTarget.style.display = 'none'; }}
+                className="absolute inset-0 z-[1] w-full h-full min-h-[400px] lg:min-h-full object-cover transition-all duration-1000"
               />
-            ) : (
-              <div className="w-full h-full min-h-[400px] flex items-center justify-center p-10 bg-[radial-gradient(circle_at_center,_rgba(46,168,255,0.16)_0%,_transparent_70%)]">
-                <div className="text-center">
-                  <div className="w-24 h-24 mx-auto mb-8 rounded-3xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent">
-                    {project.visualType === 'website' ? <Globe size={44} /> :
-                     project.visualType?.includes('ai') ? <Cpu size={44} /> :
-                     project.visualType === 'education-tech' ? <BookOpen size={44} /> :
-                     project.visualType === 'personalized-experience' ? <Heart size={44} /> :
-                     <Layout size={44} />}
-                  </div>
-                  <p className="text-brand-cyan text-[10px] font-black uppercase tracking-[0.3em] mb-3">{project.category}</p>
-                  <h3 className="text-2xl font-display font-bold text-white">{project.title}</h3>
-                  <p className="mt-3 text-sm text-brand-mist/40">Project preview image coming soon.</p>
-                </div>
-              </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-brand-deep via-transparent to-transparent lg:bg-gradient-to-r pointer-events-none" />
           </div>
@@ -78,7 +78,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
             >
               <motion.div variants={FADE_UP_VARIANTS} className="inline-flex items-center gap-4 px-6 py-2 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-brand-accent text-[10px] font-black uppercase tracking-[0.4em] mb-12">
                 <Sparkles size={14} />
-                <span>Selected Transformation</span>
+                <span>Project Case Study</span>
               </motion.div>
               
               <motion.h2 variants={FADE_UP_VARIANTS} className="text-5xl md:text-6xl font-display font-bold text-white mb-8 italic tracking-tighter leading-none">
@@ -90,7 +90,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                   {project.category}
                 </span>
                 <span className="px-5 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-[9px] font-black uppercase tracking-[0.2em] text-brand-primary italic">
-                  Premium Delivery
+                  {project.status}
                 </span>
               </motion.div>
 
@@ -176,7 +176,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                   rel="noopener noreferrer"
                   className="flex-1 px-10 py-5 bg-white/5 hover:bg-brand-accent/20 text-white rounded-full font-black uppercase tracking-widest text-xs flex items-center justify-center gap-4 transition-all border border-white/10"
                 >
-                  Discuss Lab
+                  Discuss a Similar Project
                   <MessageCircle size={18} />
                 </motion.a>
               </motion.div>

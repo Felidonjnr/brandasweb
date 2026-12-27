@@ -8,31 +8,25 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { 
   MessageCircle, 
   ArrowRight, 
-  Sparkles, 
-  Cpu, 
   Zap, 
-  Layers, 
   Code2, 
   MousePointer2,
   Fingerprint,
   Search,
-  FileCode,
-  Loader2,
-  Clock,
-  ExternalLink
+  FileCode
 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { ServiceCard } from './components/ServiceCard';
 import { ProjectCard } from './components/ProjectCard';
 import { ProjectModal } from './components/ProjectModal';
 import { SectionHeading } from './components/SectionHeading';
-import { DigitalMomentCard } from './components/DigitalMomentCard';
 import { CreativeLead } from './components/CreativeLead';
 import { Project, SERVICES, PROJECTS, DIGITAL_MOMENTS } from './types';
 import { LIQUID_TRANSITION, FADE_UP_VARIANTS, STAGGER_CONTAINER, BLUR_REVEAL_VARIANTS } from './lib/motion';
 
 function App() {
-  const [activeFilter, setActiveFilter] = useState('All');
+  const [activeFilter, setActiveFilter] = useState('All work');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   
   const { scrollYProgress } = useScroll();
@@ -42,11 +36,37 @@ function App() {
     restDelta: 0.001
   });
 
-  const filteredProjects = activeFilter === 'All' 
-    ? PROJECTS 
-    : PROJECTS.filter(p => p.category === activeFilter);
+  const filters = ['All work', 'Graphic Design', 'Websites & Digital Experiences', 'AI & Automation'];
 
-  const filters = ['All', 'Websites', 'Graphic Design', 'Social Media Ads', 'AI Systems'];
+  const portfolioProjects: Project[] = [...PROJECTS, ...DIGITAL_MOMENTS].map((project) => {
+    const sourceCategory = project.category.toLowerCase();
+    const category = sourceCategory.includes('graphic') || sourceCategory.includes('brand identity') || sourceCategory.includes('social media ads')
+      ? 'Graphic Design'
+      : sourceCategory.includes('ai systems') || sourceCategory.includes('ai assistant') || sourceCategory.includes('telegram') || sourceCategory.includes('automation')
+        ? 'AI & Automation'
+        : 'Websites & Digital Experiences';
+
+    // Capture genuine public project pages. Protected projects retain their designed fallback.
+    const image = project.image || (project.accessType === 'public' && project.liveUrl
+      ? `https://image.thum.io/get/width/1200/crop/800/noanimate/${project.liveUrl}`
+      : undefined);
+
+    return { ...project, category, image };
+  });
+
+  const filteredProjects = portfolioProjects.filter((project) => {
+    const matchesCategory = activeFilter === 'All work' || project.category === activeFilter;
+    const searchable = [
+      project.title,
+      project.category,
+      project.shortDescription,
+      project.challenge,
+      project.brandasResponse,
+      ...project.features,
+      ...project.stack,
+    ].join(' ').toLowerCase();
+    return matchesCategory && searchable.includes(searchQuery.trim().toLowerCase());
+  });
 
   const MAIN_WHATSAPP_LINK = "https://wa.me/2348024646351?text=Hello%20BrandAs%20Media%2C%20I%27d%20like%20to%20discuss%20a%20project%20for%20my%20business.%20Here%27s%20what%20I%27m%20looking%20to%20achieve%3A";
 
@@ -243,155 +263,118 @@ function App() {
 
             <CreativeLead />
 
-            {/* Projects Section */}
-            <section id="projects" className="py-40 bg-brand-royal/5 relative overflow-hidden">
-              <motion.div 
-                animate={{ 
-                  scale: [1, 1.2, 1],
-                  opacity: [0.05, 0.1, 0.05]
-                }}
-                transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute inset-0 bg-[radial-gradient(circle_at_center,_#2EA8FF_0%,_transparent_70%)] pointer-events-none" 
-              />
-              
+                        {/* Portfolio */}
+            <section id="projects" className="py-32 md:py-40 bg-brand-royal/5 relative overflow-hidden">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,_rgba(46,168,255,0.09)_0%,_transparent_45%)] pointer-events-none" />
               <div className="container mx-auto px-6 relative z-10">
-                <motion.div 
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-100px" }}
-                  variants={STAGGER_CONTAINER}
-                  className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-10"
-                >
-                  <div className="max-w-2xl">
-                    <motion.div variants={FADE_UP_VARIANTS} className="inline-flex items-center gap-4 text-brand-cyan font-black text-xs uppercase tracking-[0.4em] mb-8">
-                      <FileCode size={20} />
-                      <span>Portfolio</span>
-                    </motion.div>
-                    <motion.h2 
-                      variants={FADE_UP_VARIANTS}
-                      className="text-5xl md:text-6xl font-display font-bold text-white mb-8"
-                    >
-                      Selected Projects
-                    </motion.h2>
-                    <motion.p variants={FADE_UP_VARIANTS} className="text-brand-mist/40 text-xl leading-relaxed italic font-medium">Explore selected websites, AI systems, digital tools, and interactive experiences built or shaped through BrandAs Media.</motion.p>
+                <div className="max-w-3xl mb-14">
+                  <div className="inline-flex items-center gap-3 text-brand-cyan font-black text-[10px] uppercase tracking-[0.35em] mb-6">
+                    <FileCode size={17} />
+                    <span>Selected work · {portfolioProjects.length} projects</span>
+                  </div>
+                  <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-6 leading-[1.02] tracking-tight">
+                    Work that moves ideas forward.
+                  </h2>
+                  <p className="text-brand-mist/55 text-base md:text-lg leading-relaxed max-w-2xl">
+                    Explore websites, digital experiences and AI-powered systems. Each project opens into a closer look at the brief, BrandAs Media’s contribution and the tools behind the build.
+                  </p>
+                </div>
+
+                <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 mb-10">
+                  <div className="flex flex-wrap gap-2">
+                    {filters.map((filter) => {
+                      const count = filter === 'All work'
+                        ? portfolioProjects.length
+                        : portfolioProjects.filter((project) => project.category === filter).length;
+                      return (
+                        <button
+                          key={filter}
+                          onClick={() => setActiveFilter(filter)}
+                          aria-pressed={activeFilter === filter}
+                          className={`inline-flex items-center gap-2 px-4 md:px-5 py-3 rounded-full text-[10px] md:text-[11px] font-bold tracking-wide transition-all border ${
+                            activeFilter === filter
+                              ? 'bg-brand-accent text-white border-brand-accent shadow-[0_8px_28px_rgba(46,168,255,0.2)]'
+                              : 'bg-white/[0.025] text-brand-mist/55 border-white/10 hover:border-brand-accent/40 hover:text-white'
+                          }`}
+                        >
+                          <span>{filter}</span>
+                          <span className={`text-[9px] tabular-nums ${activeFilter === filter ? 'text-white/75' : 'text-brand-mist/30'}`}>{count}</span>
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  <motion.div variants={FADE_UP_VARIANTS} className="flex flex-wrap gap-3">
-                    {filters.map((filter) => (
-                      <button
-                        key={filter}
-                        onClick={() => setActiveFilter(filter)}
-                        className={`px-8 py-4 rounded-full text-[10px] font-black uppercase tracking-[0.3em] transition-all duration-500 border ${
-                          activeFilter === filter 
-                            ? 'bg-brand-accent text-white border-brand-accent shadow-[0_0_30px_rgba(46,168,255,0.3)]' 
-                            : 'bg-white/[0.03] text-brand-mist/30 border-white/5 hover:bg-white/10'
-                        }`}
-                      >
-                        {filter}
-                      </button>
-                    ))}
-                  </motion.div>
-                </motion.div>
+                  <label className="relative block w-full xl:max-w-sm">
+                    <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-mist/35" />
+                    <input
+                      type="search"
+                      value={searchQuery}
+                      onChange={(event) => setSearchQuery(event.target.value)}
+                      placeholder="Search projects, services or tools"
+                      aria-label="Search portfolio projects"
+                      className="w-full pl-11 pr-5 py-3.5 rounded-full bg-white/[0.035] border border-white/10 text-sm text-white placeholder:text-brand-mist/30 outline-none focus:border-brand-accent/50 transition-colors"
+                    />
+                  </label>
+                </div>
 
-                <motion.div 
-                  layout
-                  className="grid md:grid-cols-2 lg:grid-cols-3 gap-10"
-                >
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <p className="text-[11px] text-brand-mist/35">
+                    Showing <span className="text-brand-mist/75 font-semibold">{filteredProjects.length}</span> of {portfolioProjects.length} projects
+                  </p>
+                  {(searchQuery || activeFilter !== 'All work') && (
+                    <button
+                      onClick={() => { setSearchQuery(''); setActiveFilter('All work'); }}
+                      className="text-[10px] font-bold uppercase tracking-widest text-brand-cyan hover:text-white transition-colors"
+                    >
+                      Clear filters
+                    </button>
+                  )}
+                </div>
+
+                <motion.div layout className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
                   <AnimatePresence mode="popLayout">
                     {filteredProjects.map((project) => (
-                      <ProjectCard 
-                        key={project.title} 
-                        project={project} 
+                      <ProjectCard
+                        key={project.title}
+                        project={project}
                         onViewDetails={setSelectedProject}
                       />
                     ))}
                   </AnimatePresence>
 
                   {filteredProjects.length === 0 && (
-                    <motion.div 
-                      variants={BLUR_REVEAL_VARIANTS}
-                      initial="hidden"
-                      animate="visible"
-                      className="col-span-full py-32 flex flex-col items-center justify-center text-center space-y-10 bg-brand-royal/10 border border-dashed border-white/10 rounded-[4rem] relative overflow-hidden backdrop-blur-sm"
-                    >
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(46,168,255,0.05)_0%,_transparent_70%)]" />
-                      <motion.div 
-                        animate={{ 
-                          scale: [1, 1.1, 1],
-                          opacity: [0.5, 1, 0.5]
-                        }}
-                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                        className="w-28 h-28 rounded-full bg-brand-royal/20 flex items-center justify-center text-brand-accent relative z-10"
-                      >
-                        <Loader2 size={56} className="animate-spin" />
-                      </motion.div>
-                      <div className="relative z-10 px-8">
-                        <h4 className="text-3xl font-display font-bold text-white mb-4 italic">Archive Under Seal</h4>
-                        <p className="text-brand-mist/30 text-lg max-w-xl mx-auto leading-relaxed">We are currently organizing our most recent transformations in {activeFilter} for public presentation. New files manifest soon.</p>
-                        <a 
-                          href={MAIN_WHATSAPP_LINK} 
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-12 inline-flex px-12 py-5 bg-white/5 hover:bg-brand-accent/20 text-white rounded-full text-xs font-black uppercase tracking-[0.4em] transition-all border border-white/10"
+                    <div className="col-span-full rounded-3xl border border-white/10 bg-white/[0.025] px-7 py-14 md:px-12 text-center">
+                      <p className="text-brand-cyan text-[10px] font-black uppercase tracking-[0.3em] mb-4">
+                        {activeFilter === 'Graphic Design' ? 'Graphic design gallery' : 'No matching projects'}
+                      </p>
+                      <h3 className="text-2xl md:text-3xl font-display font-semibold text-white mb-4">
+                        {activeFilter === 'Graphic Design' ? 'Creative work is being curated.' : 'Try another search.'}
+                      </h3>
+                      <p className="max-w-xl mx-auto text-sm md:text-base text-brand-mist/45 leading-relaxed mb-8">
+                        {activeFilter === 'Graphic Design'
+                          ? 'Brand identities, campaign artwork and social creatives will be presented in their own gallery. This section is kept separate rather than filled with unrelated project images.'
+                          : 'No projects match those words in this category. Clear the search or browse all selected work.'}
+                      </p>
+                      <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <button
+                          onClick={() => { setSearchQuery(''); setActiveFilter('All work'); }}
+                          className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-[10px] font-bold uppercase tracking-widest border border-white/10 transition-colors"
                         >
-                          Request Preview Access
-                        </a>
+                          Browse all work
+                        </button>
+                        {activeFilter === 'Graphic Design' && (
+                          <a
+                            href={MAIN_WHATSAPP_LINK}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-6 py-3 rounded-full accent-gradient text-white text-[10px] font-bold uppercase tracking-widest inline-flex items-center gap-2"
+                          >
+                            Request design samples <ArrowRight size={14} />
+                          </a>
+                        )}
                       </div>
-                    </motion.div>
+                    </div>
                   )}
-                </motion.div>
-              </div>
-            </section>
-
-            {/* Digital Moments */}
-            <section className="py-40 relative bg-brand-deep">
-              <div className="container mx-auto px-6">
-                <motion.div 
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-100px" }}
-                  variants={STAGGER_CONTAINER}
-                  className="max-w-3xl mb-24"
-                >
-                  <motion.div variants={FADE_UP_VARIANTS} className="inline-flex items-center gap-4 text-brand-primary font-black text-xs uppercase tracking-[0.4em] mb-10">
-                    <Sparkles size={20} />
-                    <span>Digital Moments</span>
-                  </motion.div>
-                  <motion.h2 
-                    variants={FADE_UP_VARIANTS}
-                    className="text-5xl md:text-6xl font-display font-bold text-white mb-10"
-                  >
-                    Intentional Interactions.
-                  </motion.h2>
-                  <motion.p variants={FADE_UP_VARIANTS} className="text-brand-mist/40 text-xl leading-relaxed italic font-medium">"Small, emotional digital experiences built to connect people in unique ways."</motion.p>
-                </motion.div>
-
-                <motion.div 
-                  variants={STAGGER_CONTAINER}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  className="grid md:grid-cols-2 lg:grid-cols-3 gap-10"
-                >
-                  {DIGITAL_MOMENTS.map((moment) => (
-                    <DigitalMomentCard key={moment.title} moment={moment} />
-                  ))}
-                  
-                  <motion.div 
-                    variants={FADE_UP_VARIANTS}
-                    className="p-12 rounded-[4rem] border border-dashed border-white/5 bg-white/[0.01] flex flex-col items-center justify-center text-center group min-h-[400px] hover:bg-white/[0.03] transition-all duration-700"
-                  >
-                     <motion.div 
-                       animate={{ rotate: 360 }}
-                       transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                       className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center text-brand-mist/10 mb-10 group-hover:bg-brand-accent/10 group-hover:text-brand-accent transition-all duration-700"
-                     >
-                        <Loader2 size={40} />
-                     </motion.div>
-                     <h4 className="text-2xl font-display font-bold text-white/40 mb-4 italic">Next Moment Loading</h4>
-                     <p className="text-brand-mist/20 text-base max-w-[280px] mx-auto mb-10 italic">Selected video edits, church media visuals, and event media works are being processed.</p>
-                     <span className="text-[10px] font-black uppercase tracking-[0.5em] text-brand-mist/10 group-hover:text-brand-accent/30 transition-colors">Lab Status: Active</span>
-                  </motion.div>
                 </motion.div>
               </div>
             </section>
