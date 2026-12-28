@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/new-year-2027",
+      "destination": "https://wrapped-brandas.vercel.app/new-year-2027/"
+    },
+    {
+      "source": "/new-year-2027/:path*",
+      "destination": "https://wrapped-brandas.vercel.app/new-year-2027/:path*"
+    }
+  ]
+}
