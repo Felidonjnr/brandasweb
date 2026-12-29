@@ -3,78 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#071A3D" />
-  <title>Make 2027 Count | BrandAs Media</title>
-  <meta name="description" content="Start 2027 with a clearer brand, a stronger digital presence and smarter systems. Plan your next move with BrandAs Media." />
+  <meta name="theme-color" content="#080D1B" />
+  <title>Happy New Year 2027 | BrandAs Media</title>
+  <meta name="description" content="A new year. New possibilities. Wishing you a bright, bold and beautiful 2027. A greeting from BrandAs Media." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BrandAs Media" />
-  <meta property="og:title" content="Make 2027 Count | BrandAs Media" />
-  <meta property="og:description" content="New year. Clearer identity. Better digital experiences. Smarter systems." />
+  <meta property="og:title" content="Happy New Year 2027 | BrandAs Media" />
+  <meta property="og:description" content="A new year. New possibilities. Wishing you a bright, bold and beautiful 2027." />
   <style>
-    :root { color-scheme: dark; --ink:#071A3D; --blue:#0A3D91; --cyan:#2EA8FF; --mist:#DCEBFF; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; min-height:100vh; background:var(--ink); color:#fff; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    a { color:inherit; text-decoration:none; }
-    .page { position:relative; min-height:100vh; overflow:hidden; isolation:isolate; }
-    .glow { position:absolute; z-index:-1; width:46rem; height:46rem; border-radius:50%; filter:blur(110px); opacity:.22; pointer-events:none; }
-    .glow.one { top:-26rem; right:-13rem; background:#1674df; }
-    .glow.two { bottom:-34rem; left:-15rem; background:#12a8df; opacity:.12; }
-    .wrap { width:min(1120px,calc(100% - 40px)); margin:auto; }
-    header { display:flex; align-items:center; justify-content:space-between; padding:30px 0; }
-    .brand { font-size:19px; font-weight:850; letter-spacing:-.8px; }
-    .brand span { color:var(--cyan); }
-    .back { color:rgba(220,235,255,.7); font-size:13px; font-weight:650; }
-    .hero { padding:clamp(90px,14vw,170px) 0 100px; max-width:950px; }
-    .eyebrow { display:inline-flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid rgba(255,255,255,.13); border-radius:99px; color:#b9d8f8; text-transform:uppercase; letter-spacing:.19em; font-size:10px; font-weight:800; }
-    .dot { width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 15px var(--cyan); }
-    h1 { margin:30px 0 24px; font-size:clamp(48px,8vw,92px); line-height:.98; letter-spacing:-.065em; max-width:920px; }
-    h1 span { color:var(--cyan); }
-    .intro { max-width:680px; color:rgba(220,235,255,.72); font-size:clamp(17px,2.2vw,21px); line-height:1.75; }
-    .actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:36px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border-radius:99px; font-size:11px; font-weight:850; text-transform:uppercase; letter-spacing:.12em; transition:transform .2s,background .2s; }
-    .btn:hover { transform:translateY(-2px); }
-    .primary { background:linear-gradient(105deg,#1d4ed8,#2EA8FF); box-shadow:0 12px 40px rgba(46,168,255,.18); }
-    .secondary { border:1px solid rgba(255,255,255,.16); color:var(--mist); }
-    .section { padding:25px 0 105px; }
-    .section-label { margin:0 0 23px; color:#77bfff; font-size:10px; font-weight:850; letter-spacing:.22em; text-transform:uppercase; }
-    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
-    .card { min-height:190px; padding:27px; border:1px solid rgba(255,255,255,.1); border-radius:22px; background:rgba(255,255,255,.035); }
-    .number { color:var(--cyan); font-size:11px; font-weight:850; letter-spacing:.14em; }
-    h2 { margin:20px 0 10px; font-size:21px; letter-spacing:-.03em; }
-    .card p { margin:0; color:rgba(220,235,255,.62); line-height:1.7; font-size:14px; }
-    footer { padding:25px 0 35px; border-top:1px solid rgba(255,255,255,.09); color:rgba(220,235,255,.4); font-size:12px; }
-    @media(max-width:720px) { .wrap{width:min(100% - 32px,1120px)} header{padding:22px 0}.hero{padding:85px 0 75px}.grid{grid-template-columns:1fr}.card{min-height:0}.actions .btn{width:100%} }
-    @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto}.btn{transition:none} }
+    :root{color-scheme:dark;--bg:#080d1b;--panel:#101a30;--blue:#397cff;--cyan:#64d5ff;--white:#f7f9ff;--muted:#a8b5cb}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .page{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 8%,rgba(42,104,218,.28),transparent 43%),radial-gradient(ellipse at 90% 85%,rgba(29,179,226,.12),transparent 35%),var(--bg)}
+    .page:before,.page:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(133,187,255,.12);border-radius:50%;width:min(90vw,760px);aspect-ratio:1;left:50%;top:48%;transform:translate(-50%,-50%);pointer-events:none}
+    .page:after{width:min(72vw,600px);border-color:rgba(133,187,255,.09)}
+    .wrap{width:min(100% - 36px,1080px);margin:auto}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:17px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--cyan)}
+    .studio-link{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c5d5ef;border-bottom:1px solid rgba(197,213,239,.35);padding:9px 0}
+    .hero{min-height:calc(100svh - 82px);display:flex;align-items:center;justify-content:center;text-align:center;padding:58px 0 86px}
+    .content{width:100%;max-width:900px;margin:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:10px 15px;color:#c8d9f4;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.035)}
+    .spark{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+    h1{margin:30px 0 12px;font-size:clamp(58px,11vw,132px);line-height:.88;letter-spacing:-.085em;font-weight:900}
+    h1 .year{display:block;color:transparent;background:linear-gradient(105deg,#fff 5%,#a9d9ff 45%,#4e91ff 90%);background-clip:text;-webkit-background-clip:text}
+    .recipient{min-height:30px;margin:22px 0 0;color:#9bdcff;font-size:clamp(16px,2.5vw,23px);font-weight:650;letter-spacing:.02em}
+    .message{max-width:590px;margin:25px auto 0;color:var(--muted);font-size:clamp(16px,2.1vw,19px);line-height:1.8}
+    .rule{width:58px;height:2px;margin:34px auto;background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+    .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 23px;border-radius:99px;font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .primary{color:#071326;background:linear-gradient(110deg,#a9e6ff,#5e9dff);box-shadow:0 12px 40px rgba(66,151,255,.2);border:0}
+    .secondary{color:#e4efff;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.18)}
+    .signature{margin-top:42px;color:#7587a4;font-size:10px;font-weight:750;letter-spacing:.2em;text-transform:uppercase}
+    .signature strong{color:#dceaff}
+    .below{padding:62px 0 78px;border-top:1px solid rgba(255,255,255,.08);background:rgba(7,13,27,.65)}
+    .below-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+    .below h2{margin:0 0 12px;font-size:clamp(24px,4vw,34px);letter-spacing:-.05em}
+    .below p{margin:0;color:var(--muted);line-height:1.75;font-size:14px}
+    .generator{padding:25px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.035)}
+    .generator label{display:block;margin-bottom:10px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c8d9f4}
+    .generator-row{display:flex;gap:9px}
+    input{width:100%;min-width:0;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#0a1223;color:white;outline:none}
+    input:focus{border-color:var(--cyan)}
+    .generator .btn{min-height:48px;border-radius:10px;white-space:nowrap}
+    .result{display:none;margin-top:14px;padding:12px;border-radius:10px;background:rgba(100,213,255,.08);color:#bceaff;font-size:12px;overflow-wrap:anywhere}
+    .result.show{display:block}
+    .result button{display:block;margin-top:10px;border:0;background:none;color:white;padding:0;font-weight:800;cursor:pointer}
+    footer{padding:22px 0 30px;border-top:1px solid rgba(255,255,255,.07);color:#64738c;font-size:11px}
+    footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:680px){header{height:70px}.hero{min-height:calc(92svh - 70px);padding:55px 0 70px}.below-grid{grid-template-columns:1fr;gap:28px}.generator-row{flex-direction:column}.generator .btn{width:100%}.actions .btn{width:100%}.signature{margin-top:32px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
   </style>
 </head>
 <body>
   <main class="page">
-    <div class="glow one"></div><div class="glow two"></div>
     <div class="wrap">
       <header>
-        <a class="brand" href="/">BrandAs <span>Media</span></a>
-        <a class="back" href="/">← Back to website</a>
+        <a class="brand" href="/" aria-label="BrandAs Media home">BrandAs <span>Media</span></a>
+        <a class="studio-link" href="/">Explore the studio ↗</a>
       </header>
-      <section class="hero">
-        <div class="eyebrow"><span class="dot"></span> A new year. A stronger digital presence.</div>
-        <h1>Make 2027 the year your business <span>shows up differently.</span></h1>
-        <p class="intro">Start with a clearer brand, a more effective website and smarter digital systems. BrandAs Media helps businesses turn good ideas into digital experiences people can understand, trust and act on.</p>
-        <div class="actions">
-          <a class="btn primary" href="https://wa.me/2348024646351?text=Hello%20BrandAs%20Media%2C%20I%27d%20like%20to%20plan%20a%20stronger%20digital%20presence%20for%202027.">Plan my 2027 upgrade ↗</a>
-          <a class="btn secondary" href="/#projects">Explore our work</a>
+      <section class="hero" aria-labelledby="greeting-title">
+        <div class="content">
+          <div class="eyebrow"><span class="spark"></span> A fresh chapter begins</div>
+          <h1 id="greeting-title">Happy New <span class="year">Year 2027</span></h1>
+          <p class="recipient" id="recipient"></p>
+          <div class="rule"></div>
+          <p class="message">May this year bring you fresh opportunities, meaningful growth, bold ideas and the courage to make them real. Here's to new beginnings and beautiful possibilities.</p>
+          <div class="actions">
+            <button class="btn primary" id="share-button" type="button">Share this greeting ↗</button>
+            <a class="btn secondary" href="/">Discover BrandAs Studio</a>
+          </div>
+          <p class="signature">A new year greeting from <strong>BrandAs Media</strong></p>
         </div>
       </section>
-      <section class="section">
-        <p class="section-label">Where we can help you move forward</p>
-        <div class="grid">
-          <article class="card"><div class="number">01 / BRAND</div><h2>Look more intentional.</h2><p>Build a consistent visual identity and creative direction that communicate your value clearly.</p></article>
-          <article class="card"><div class="number">02 / DIGITAL</div><h2>Make every click count.</h2><p>Create websites and digital experiences that make it easier for customers to understand and choose your business.</p></article>
-          <article class="card"><div class="number">03 / SYSTEMS</div><h2>Work smarter.</h2><p>Use automation and practical digital tools to reduce repetitive work and improve how your business operates.</p></article>
-        </div>
-      </section>
-      <footer>© 2027 BrandAs Media. Creative technology for businesses moving forward.</footer>
     </div>
   </main>
+
+  <section class="below" aria-label="BrandAs and personalised greetings">
+    <div class="wrap below-grid">
+      <div>
+        <h2>Good things begin with a thoughtful connection.</h2>
+        <p>BrandAs Media brings creative design, brand identity, websites and digital systems together to help ideas move forward. Explore the studio whenever you're ready.</p>
+        <div class="actions" style="justify-content:flex-start">
+          <a class="btn secondary" href="/">Visit BrandAs Media ↗</a>
+        </div>
+      </div>
+      <div class="generator">
+        <label for="name-input">Create a personal greeting link</label>
+        <div class="generator-row">
+          <input id="name-input" type="text" maxlength="60" autocomplete="off" placeholder="Enter their name" />
+          <button class="btn primary" id="generate-button" type="button">Create link</button>
+        </div>
+        <div class="result" id="link-result" aria-live="polite">
+          <span id="generated-url"></span>
+          <button id="copy-button" type="button">Copy personal link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer><div class="wrap"><span>© 2027 BrandAs Media</span><span>Creative technology for businesses moving forward.</span></div></footer>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const rawName = (params.get('to') || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+      const recipient = document.getElementById('recipient');
+      if (rawName) recipient.textContent = 'A special wish for ' + rawName;
+      const shareButton = document.getElementById('share-button');
+      const shareData = {
+        title: 'Happy New Year 2027 | BrandAs Media',
+        text: rawName ? 'A New Year greeting for ' + rawName + ' from BrandAs Media.' : 'Wishing you a bright, bold and beautiful 2027.',
+        url: window.location.href
+      };
+      shareButton.addEventListener('click', async () => {
+        if (navigator.share) {
+          try { await navigator.share(shareData); } catch (error) { if (error && error.name !== 'AbortError') copyCurrentLink(); }
+        } else { copyCurrentLink(); }
+      });
+      async function copyCurrentLink() {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          shareButton.textContent = 'Link copied ✓';
+          setTimeout(() => shareButton.textContent = 'Share this greeting ↗', 2200);
+        } catch {
+          shareButton.textContent = 'Copy link from address bar';
+        }
+      }
+      const input = document.getElementById('name-input');
+      const result = document.getElementById('link-result');
+      const generated = document.getElementById('generated-url');
+      let personalUrl = '';
+      document.getElementById('generate-button').addEventListener('click', () => {
+        const name = input.value.trim().replace(/\s+/g, ' ');
+        if (!name) { input.focus(); input.setCustomValidity('Enter a name to create a personal link.'); input.reportValidity(); return; }
+        input.setCustomValidity('');
+        const url = new URL(window.location.href);
+        url.searchParams.set('to', name);
+        personalUrl = url.toString();
+        generated.textContent = personalUrl;
+        result.classList.add('show');
+      });
+      input.addEventListener('input', () => input.setCustomValidity(''));
+      document.getElementById('copy-button').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(personalUrl);
+          document.getElementById('copy-button').textContent = 'Copied ✓';
+          setTimeout(() => document.getElementById('copy-button').textContent = 'Copy personal link', 2200);
+        } catch {
+          generated.textContent = personalUrl + ' — copy this address';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
