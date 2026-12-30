@@ -1,12 +1,16 @@
 {
   "rewrites": [
     {
-      "source": "/new-year-2027",
-      "destination": "https://wrapped-brandas.vercel.app/new-year-2027/"
+      "source": "/new-year-2027/wrapped/:slug",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": "(facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Pinterest|SkypeUriPreview)" }
+      ],
+      "destination": "/api/story-preview?slug=:slug"
     },
-    {
-      "source": "/new-year-2027/:path*",
-      "destination": "https://wrapped-brandas.vercel.app/new-year-2027/:path*"
-    }
+    { "source": "/new-year-2027/src/assets/(.*)", "destination": "/src/assets/$1" },
+    { "source": "/new-year-2027/studio", "destination": "/new-year-2027/index.html" },
+    { "source": "/new-year-2027/studio/(.*)", "destination": "/new-year-2027/index.html" },
+    { "source": "/new-year-2027/wrapped/(.*)", "destination": "/new-year-2027/index.html" },
+    { "source": "/new-year-2027", "destination": "/new-year-2027/index.html" }
   ]
 }
