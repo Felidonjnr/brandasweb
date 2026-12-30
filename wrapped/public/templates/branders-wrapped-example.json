@@ -1,0 +1,144 @@
+{
+  "campaign": {
+    "brandName": "Brandas Media",
+    "year": "2026",
+    "campaignTitle": "Brandas Media Wrapped 2026"
+  },
+  "recipient": {
+    "name": "Elena Vance",
+    "displayName": "Elena Vance",
+    "category": "CLIENT",
+    "brandName": "Vance Architectural Studio",
+    "brandLogo": "",
+    "brandImage": "",
+    "personalImage": ""
+  },
+  "story": {
+    "title": "Your story. Our gratitude.",
+    "tagline": "A year of thoughtful collaboration and steady progress.",
+    "theme": "cobalt",
+    "openingMessage": "Some partnerships leave a quiet, lasting impression long after launch day.",
+    "appreciationMessage": "Elena partnered with Brandas Media in April on a complete studio identity refresh, web direction, and print monograph system. She brought clarity to every review and generously introduced us to a partner firm in September.",
+    "relationshipHistory": "First connected in April 2026 through a shared architecture colleague.",
+    "projectName": "Vance Identity & Monograph System",
+    "services": "Brand Strategy · Visual Identity · Editorial Direction",
+    "timeline": "April – August 2026",
+    "referralInfo": "Introduced one partner studio in September 2026.",
+    "personalNote": "Your calm feedback and respect for editorial detail made every milestone genuinely rewarding.",
+    "statistics": [
+      { "label": "Core deliverables shipped", "value": "3", "numericValue": 3 },
+      { "label": "Months of collaboration", "value": "5", "numericValue": 5 },
+      { "label": "Warm introduction made", "value": "1", "numericValue": 1 }
+    ],
+    "shareCard": {
+      "includePrivateQuote": false,
+      "customQuote": ""
+    }
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "type": "cover",
+      "chapterTitle": "THE INTRODUCTION",
+      "title": "This year had your name in it.",
+      "subtitle": "For Elena Vance · Vance Architectural Studio",
+      "body": "Some partnerships leave a quiet, lasting impression long after launch day. This personal edition celebrates what we built together in 2026.",
+      "animation": { "type": "word-reveal", "duration": 0.62, "delay": 0.08, "stagger": 0.06 },
+      "preset": "bold-typographic",
+      "background": "cobalt",
+      "typography": "editorial-bold",
+      "textAlign": "left",
+      "isVisible": true
+    },
+    {
+      "number": 2,
+      "type": "connection",
+      "chapterTitle": "THE CONNECTION",
+      "title": "Every great story starts somewhere.",
+      "subtitle": "April 2026 — First conversation",
+      "body": "We connected in April through a shared colleague. One focused conversation about calm, lasting design set the tone for the entire project.",
+      "highlightedText": "April 2026 · Shared introduction",
+      "animation": { "type": "slide-left", "duration": 0.65, "delay": 0.1 },
+      "preset": "split-layout",
+      "background": "cream",
+      "typography": "editorial-bold",
+      "textAlign": "left",
+      "isVisible": true
+    },
+    {
+      "number": 3,
+      "type": "journey",
+      "chapterTitle": "THE JOURNEY",
+      "title": "An idea became something real.",
+      "subtitle": "Vance Identity & Monograph System",
+      "body": "Over five focused months we shaped the brand strategy, visual identity, and print monograph language—built with restraint and clarity.",
+      "highlightedText": "Strategy · Identity · Editorial",
+      "animation": { "type": "image-focus", "duration": 0.85, "delay": 0.12 },
+      "preset": "editorial",
+      "background": "white",
+      "typography": "editorial-bold",
+      "textAlign": "left",
+      "isVisible": true
+    },
+    {
+      "number": 4,
+      "type": "impact",
+      "chapterTitle": "THE IMPACT",
+      "title": "You were part of the progress.",
+      "subtitle": "Verified milestones from 2026",
+      "body": "From every deliverable shipped to introducing a partner studio in September, your trust helped carry our work forward.",
+      "highlightedText": "Clarity turned into momentum",
+      "animation": { "type": "staggered", "duration": 0.55, "delay": 0.1, "stagger": 0.12 },
+      "preset": "cinematic",
+      "background": "deep-blue",
+      "typography": "editorial-bold",
+      "textAlign": "left",
+      "isVisible": true
+    },
+    {
+      "number": 5,
+      "type": "personal",
+      "chapterTitle": "THE PERSONAL TOUCH",
+      "title": "Beyond the work, we appreciate you.",
+      "subtitle": "A personal note",
+      "body": "Your calm feedback and respect for editorial detail made every milestone genuinely rewarding. Thank you for trusting the process.",
+      "highlightedText": "Thank you for bringing calm clarity to every room.",
+      "closingNote": "With sincere respect from our team",
+      "animation": { "type": "typewriter", "duration": 1.6, "delay": 0.15 },
+      "preset": "minimal",
+      "background": "charcoal",
+      "typography": "italic-quote",
+      "textAlign": "left",
+      "isVisible": true
+    },
+    {
+      "number": 6,
+      "type": "celebration",
+      "chapterTitle": "THE CELEBRATION",
+      "title": "Today, we celebrate",
+      "subtitle": "Thank you for being part of our journey.",
+      "body": "Your craft, trust, and partnership helped define a year we are genuinely proud of.",
+      "animation": { "type": "scale-reveal", "duration": 0.78, "delay": 0.1 },
+      "preset": "celebration",
+      "background": "cobalt",
+      "typography": "editorial-bold",
+      "textAlign": "center",
+      "isVisible": true
+    },
+    {
+      "number": 7,
+      "type": "closing",
+      "chapterTitle": "THE CLOSING",
+      "title": "Thank you for being part of our story.",
+      "subtitle": "Brandas Media Wrapped 2026",
+      "body": "From everyone at Brandas Media, we are truly grateful our year included you and Vance Architectural Studio.",
+      "highlightedText": "With gratitude, Brandas Media",
+      "animation": { "type": "blur-reveal", "duration": 0.72, "delay": 0.1 },
+      "preset": "cinematic",
+      "background": "deep-blue",
+      "typography": "editorial-bold",
+      "textAlign": "left",
+      "isVisible": true
+    }
+  ]
+}

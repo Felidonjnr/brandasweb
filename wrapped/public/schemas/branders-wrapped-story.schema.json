@@ -1,0 +1,218 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://branderswrapped.local/schemas/branders-wrapped-story.schema.json",
+  "title": "Brandas Media Wrapped 2026 Story Schema",
+  "description": "Standardized JSON schema for a single Brandas Media Wrapped recipient story or a collection of stories.",
+  "oneOf": [
+    { "$ref": "#/definitions/StoryDocument" },
+    {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/StoryDocument" }
+    },
+    {
+      "type": "object",
+      "required": ["stories"],
+      "properties": {
+        "stories": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/StoryDocument" }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "Category": {
+      "type": "string",
+      "enum": ["CLIENT", "REFERRER", "CONNECTOR", "COLLABORATOR", "SUPPORTER"]
+    },
+    "ThemeName": {
+      "type": "string",
+      "enum": ["cobalt", "deep-blue", "cream", "charcoal", "white"]
+    },
+    "ChapterType": {
+      "type": "string",
+      "enum": [
+        "cover",
+        "connection",
+        "journey",
+        "impact",
+        "personal",
+        "celebration",
+        "closing"
+      ]
+    },
+    "AnimationName": {
+      "type": "string",
+      "enum": [
+        "fade-rise",
+        "typewriter",
+        "word-reveal",
+        "slide-left",
+        "slide-right",
+        "scale-reveal",
+        "image-focus",
+        "split-reveal",
+        "blur-reveal",
+        "staggered",
+        "mask-reveal",
+        "cinematic",
+        "none"
+      ]
+    },
+    "AnimationConfig": {
+      "oneOf": [
+        { "$ref": "#/definitions/AnimationName" },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "$ref": "#/definitions/AnimationName" },
+            "duration": { "type": "number", "minimum": 0, "maximum": 6 },
+            "delay": { "type": "number", "minimum": 0, "maximum": 3 },
+            "stagger": { "type": "number", "minimum": 0, "maximum": 0.5 }
+          }
+        }
+      ]
+    },
+    "LayoutPreset": {
+      "type": "string",
+      "enum": [
+        "editorial",
+        "cinematic",
+        "minimal",
+        "bold-typographic",
+        "immersive-photo",
+        "celebration",
+        "split-layout"
+      ]
+    },
+    "MediaObject": {
+      "type": "object",
+      "required": ["type", "src"],
+      "properties": {
+        "type": { "type": "string", "enum": ["image", "logo"] },
+        "src": { "type": "string", "minLength": 1 },
+        "alt": { "type": "string" },
+        "placement": {
+          "type": "string",
+          "enum": ["background", "right", "left", "top", "bottom", "center", "inline"]
+        },
+        "dimensions": { "type": "string" },
+        "treatment": {
+          "type": "string",
+          "enum": ["natural", "darkened", "duotone", "framed", "rounded", "circle", "full-bleed"]
+        },
+        "aspectRatio": { "type": "string" }
+      }
+    },
+    "Statistic": {
+      "type": "object",
+      "required": ["label", "value"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "value": { "type": ["string", "number"] },
+        "numericValue": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 20 }
+      }
+    },
+    "Chapter": {
+      "type": "object",
+      "required": ["number", "type", "title", "body"],
+      "properties": {
+        "number": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "type": { "$ref": "#/definitions/ChapterType" },
+        "chapterTitle": { "type": "string", "maxLength": 48 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 1200 },
+        "highlightedText": { "type": "string", "maxLength": 180 },
+        "closingNote": { "type": "string", "maxLength": 200 },
+        "animation": { "$ref": "#/definitions/AnimationConfig" },
+        "preset": { "$ref": "#/definitions/LayoutPreset" },
+        "background": { "$ref": "#/definitions/ThemeName" },
+        "backgroundColor": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+        "textColor": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+        "accentColor": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+        "typography": {
+          "type": "string",
+          "enum": ["serif", "sans", "editorial-bold", "italic-quote", "mono-display"]
+        },
+        "textAlign": { "type": "string", "enum": ["left", "center", "right"] },
+        "layoutVariation": { "type": "string", "maxLength": 48 },
+        "media": { "$ref": "#/definitions/MediaObject" },
+        "isVisible": { "type": "boolean" }
+      }
+    },
+    "StoryDocument": {
+      "type": "object",
+      "required": ["recipient", "story", "chapters"],
+      "properties": {
+        "campaign": {
+          "type": "object",
+          "properties": {
+            "brandName": { "type": "string" },
+            "year": { "type": "string" },
+            "campaignTitle": { "type": "string" }
+          }
+        },
+        "recipient": {
+          "type": "object",
+          "required": ["name", "category"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "displayName": { "type": "string", "maxLength": 120 },
+            "category": { "$ref": "#/definitions/Category" },
+            "brandName": { "type": "string", "maxLength": 120 },
+            "brandLogo": { "type": "string" },
+            "brandImage": { "type": "string" },
+            "personalImage": { "type": "string" }
+          }
+        },
+        "story": {
+          "type": "object",
+          "required": ["title"],
+          "properties": {
+            "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+            "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+            "tagline": { "type": "string", "maxLength": 200 },
+            "theme": { "$ref": "#/definitions/ThemeName" },
+            "openingMessage": { "type": "string", "maxLength": 600 },
+            "appreciationMessage": { "type": "string", "maxLength": 4000 },
+            "relationshipHistory": { "type": "string", "maxLength": 1500 },
+            "projectName": { "type": "string", "maxLength": 160 },
+            "services": { "type": "string", "maxLength": 300 },
+            "timeline": { "type": "string", "maxLength": 120 },
+            "referralInfo": { "type": "string", "maxLength": 1000 },
+            "personalNote": { "type": "string", "maxLength": 2000 },
+            "milestones": {
+              "type": "array",
+              "maxItems": 8,
+              "items": { "$ref": "#/definitions/Statistic" }
+            },
+            "statistics": {
+              "type": "array",
+              "maxItems": 8,
+              "items": { "$ref": "#/definitions/Statistic" }
+            },
+            "shareCard": {
+              "type": "object",
+              "properties": {
+                "includePrivateQuote": { "type": "boolean" },
+                "customQuote": { "type": "string", "maxLength": 280 },
+                "accentColor": { "type": "string" }
+              }
+            }
+          }
+        },
+        "chapters": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": { "$ref": "#/definitions/Chapter" }
+        }
+      }
+    }
+  }
+}
